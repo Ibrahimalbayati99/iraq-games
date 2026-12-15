@@ -880,6 +880,64 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 .chain .chainPlaced .pip{width:3.2px!important;height:3.2px!important;min-width:3.2px!important;min-height:3.2px!important}
 .chainConnector,.chainRow{display:none!important}
 
+
+/* Actual centered playing field and edge-connected domino snake */
+.chainWrap{
+ height:clamp(380px,58vh,620px)!important;
+ min-height:380px!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:hidden!important;
+ position:relative!important;
+}
+.chain{
+ width:100%!important;
+ height:100%!important;
+ min-height:100%!important;
+ display:block!important;
+ position:relative!important;
+ overflow:hidden!important;
+ padding:0!important;
+ margin:0!important;
+ direction:ltr!important;
+}
+.chain .chainPlaced{
+ position:absolute!important;
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:stretch!important;
+ justify-content:center!important;
+ gap:0!important;
+ width:36px!important;
+ height:22px!important;
+ min-width:36px!important;
+ min-height:22px!important;
+ margin:0!important;
+ padding:1px!important;
+ box-sizing:border-box!important;
+ transform:translate(-50%,-50%)!important;
+ border-radius:6px!important;
+ z-index:2!important;
+}
+.chain .chainPlaced .half{width:50%!important;height:100%!important;flex:0 0 50%!important}
+.chain .chainPlaced .half:first-child:after{
+ top:2px!important;bottom:2px!important;right:-1px!important;left:auto!important;
+ width:1px!important;height:auto!important;
+}
+.chain .chainPlaced.chainTurn{
+ width:22px!important;height:36px!important;
+ min-width:22px!important;min-height:36px!important;
+ flex-direction:column!important;
+}
+.chain .chainPlaced.chainTurn .half{width:100%!important;height:50%!important;flex:0 0 50%!important}
+.chain .chainPlaced.chainTurn .half:first-child:after{
+ right:2px!important;left:2px!important;top:auto!important;bottom:-1px!important;
+ width:auto!important;height:1px!important;
+}
+.chain .chainPlaced .pip{width:3.2px!important;height:3.2px!important;min-width:3.2px!important;min-height:3.2px!important}
+.chainConnector,.chainRow{display:none!important}
+
 </style>
 </head>
 <body>
@@ -918,49 +976,50 @@ function finishIfNeeded(){if(!h.length){showResult('🎉 بطل! فزت بالج
 
 
 function renderDominoChain(chainEl){
- const W=chainEl.clientWidth||320;
- const tileW=36,tileH=22,turnW=22,turnH=36,margin=turnW/2+1;
- const center=W/2;
- let index=0,dir=1,y=tileH/2,startX=center,row=0;
+ const wrap=chainEl.parentElement;
+ const W=Math.max(260,chainEl.clientWidth||wrap.clientWidth||320);
+ const H=Math.max(360,wrap.clientHeight||480);
+ const tileW=36,tileH=22,turnW=22,turnH=36;
+ const centerX=W/2;
+ let index=0,dir=1;
+ // The first domino is centered in the actual play field, not at its top edge.
+ let y=H/2,startX=centerX;
  chainEl.innerHTML='';
  chainEl.style.position='relative';
+ chainEl.style.width='100%';
+ chainEl.style.height=H+'px';
+ chainEl.style.minHeight=H+'px';
  const place=(t,x,cy,vertical,reverse)=>{
   const shown=reverse?{a:t.b,b:t.a}:t;
   const el=makeTile(shown,true);
   el.classList.remove('doubleTile');
   el.classList.add('chainPlaced');
   if(vertical)el.classList.add('chainTurn');
-  el.style.left=x+'px';el.style.top=cy+'px';
+  el.style.left=x+'px';
+  el.style.top=cy+'px';
   chainEl.appendChild(el);
  };
  while(index<q.length){
-  const limit=dir>0?W-tileW*1.5:tileW*1.5;
-  const stepCount=Math.max(1,Math.floor(Math.abs(limit-startX)/tileW)+1);
-  const remaining=q.length-index;
-  const horizontalCount=Math.min(remaining,stepCount);
+  const minX=tileW/2+2,maxX=W-tileW/2-2;
+  const limit=dir>0?maxX:minX;
+  const count=Math.max(1,Math.floor(Math.abs(limit-startX)/tileW)+1);
+  const rowCount=Math.min(q.length-index,count);
   let lastX=startX;
-  for(let k=0;k<horizontalCount;k++){
+  for(let k=0;k<rowCount;k++){
    const x=startX+dir*k*tileW;
    place(q[index++],x,y,false,dir<0);
    lastX=x;
   }
   if(index>=q.length)break;
-  // Place a vertical domino exactly between rows: its top/bottom edges touch
-  // the previous and next horizontal rows without covering either row.
-  // Turn at the corner: the vertical domino touches the previous and
-  // following horizontal domino at their matching corner points.
-  const endpoint=lastX+dir*(tileW/2+turnW/2);
-  const turnY=y+(turnH/2-tileH/2);
-  place(q[index++],endpoint,turnY,true,false);
-  y+=tileW;
-  startX=endpoint+dir*(tileW/2-turnW/2);
+  // True edge-to-edge L turn: previous horizontal end meets the
+  // vertical tile's side; the next row meets its bottom edge.
+  const turnX=lastX+dir*(tileW/2+turnW/2);
+  place(q[index++],turnX,y,true,false);
+  y+=tileH/2+turnH/2;
+  startX=turnX;
   dir=-dir;
-  row++;
  }
- chainEl.style.height=(y+tileH/2+8)+'px';
- chainEl.style.minHeight=chainEl.style.height;
 }
-
 function drawSnakeConnectors(chainEl){
  const old=chainEl.querySelector('.chainConnector');if(old)old.remove();
  const rows=[...chainEl.querySelectorAll('.chainRow')];if(rows.length<2)return;
