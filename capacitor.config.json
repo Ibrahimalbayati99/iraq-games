@@ -1,0 +1,6 @@
+{
+  "appId": "com.iraqgames.app",
+  "appName": "ألعاب العراق",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
