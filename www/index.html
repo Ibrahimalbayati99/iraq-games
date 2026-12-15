@@ -59,6 +59,35 @@ button{border-radius:16px!important}
 .tile.selected{animation:goldPulse 1.2s ease-in-out infinite}
 @media(max-width:380px){.tile{width:43px!important;height:72px!important}.hand .tile{width:49px!important;height:82px!important}}
 
+
+/* Board grows vertically and keeps every played domino visible */
+.table{overflow:visible!important}
+.chainWrap{display:block!important;min-height:190px;height:auto!important;padding:12px 0 18px}
+.chain{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(43px,47px))!important;
+  grid-auto-rows:78px;
+  justify-content:center!important;
+  align-content:start!important;
+  align-items:center!important;
+  gap:12px 9px!important;
+  width:100%!important;
+  min-height:150px;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:14px 5px 18px!important;
+  direction:ltr!important;
+  scrollbar-width:none!important;
+}
+.chain .tile{width:47px!important;height:78px!important;min-width:0!important}
+.chain .emptyBoard{grid-column:1/-1;align-self:center;justify-self:center}
+.tableFoot{margin-top:4px}
+@media(max-width:380px){
+ .chain{grid-template-columns:repeat(auto-fit,minmax(39px,43px))!important;grid-auto-rows:72px;gap:10px 7px!important}
+ .chain .tile{width:43px!important;height:72px!important}
+}
+
 </style>
 </head>
 <body>
