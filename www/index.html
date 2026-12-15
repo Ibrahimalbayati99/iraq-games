@@ -16,6 +16,49 @@ button{border:0;border-radius:14px;padding:14px 16px;font: bold 14px Tahoma;curs
 .tile{flex:0 0 auto;width:68px;height:43px;display:flex;align-items:center;justify-content:center;gap:2px;padding:4px;border-radius:10px;background:linear-gradient(145deg,#fffefa,#dbe6f2);border:1px solid #ffffff;box-shadow:0 4px 0 #8997b1,0 7px 13px #0005;color:#18233d;position:relative;transition:transform .16s,box-shadow .16s}.tile:after{content:"";position:absolute;inset:3px;border-radius:7px;border:1px solid #9aa9c455;pointer-events:none}.half{width:50%;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;position:relative}.half:first-child:after{content:"";position:absolute;right:-1px;top:4px;bottom:4px;width:1px;background:#8290a7}.pip{width:5px;height:5px;border-radius:50%;background:#24314c;box-shadow:inset 0 1px 1px #0005}.handTitle{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 9px;font-size:12px;color:#c5cce2}.hand{display:flex;gap:9px;overflow-x:auto;padding:8px 3px 15px;scrollbar-width:thin;scrollbar-color:#6573a7 transparent;min-height:72px}.hand .tile{width:72px;height:48px;cursor:pointer;flex:0 0 auto}.hand .tile:active{transform:translateY(-7px) scale(1.04);box-shadow:0 7px 0 #8997b1,0 12px 18px #0007}.hand .tile.selected{outline:3px solid var(--cyan);transform:translateY(-6px)}.status{min-height:36px;text-align:center;color:var(--gold);font-size:13px;padding:11px 4px 3px}.actions{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-top:6px}.actions button{padding:13px 7px;font-size:12px}.tools{display:flex;gap:8px;margin-top:10px}.tools button{flex:1;padding:10px;font-size:11px}.pill{border:1px solid #ffffff20;background:#ffffff0b;color:#aeb9d7;border-radius:30px;padding:6px 10px;font-size:10px}
 .result{margin-top:12px;padding:13px;border-radius:15px;background:#6fe9ed12;border:1px solid #6fe9ed38;text-align:center;color:#dffcff;font-size:13px;line-height:1.8}.result button{margin-top:9px;padding:10px 15px}.help{font-size:10px;color:#8894b5;line-height:1.8;text-align:center;margin:12px 3px 0}
 @media(max-width:380px){.tile{width:61px;height:40px}.hand .tile{width:65px}.hero h2{font-size:24px}.actions button{font-size:11px}}
+
+/* Premium Iraq Games redesign */
+:root{--bg:#050d18;--panel:#101b2b;--panel2:#18283a;--cyan:#e8bd63;--violet:#a56b37;--gold:#f4cf79;--white:#fff5df;--muted:#c9bda5;--line:#d6a84b55}
+html,body{background:#050d18!important}
+body{background:radial-gradient(ellipse at 50% 0%,#263a52 0,transparent 38%),radial-gradient(ellipse at 10% 45%,#173c36 0,transparent 32%),linear-gradient(160deg,#030914,#0b1c2b 52%,#050d18)!important;color:var(--white)}
+body:before,body:after{opacity:.24;background:#d5a34c;filter:blur(85px)}
+header{background:linear-gradient(180deg,#07111eF5,#0c1b28eF)!important;border-bottom:1px solid #d9ad5c88;box-shadow:0 8px 30px #0008}
+.logo{font-size:30px;color:#f5d17d;text-shadow:0 2px 18px #d49b3b88}.logoMark{background:linear-gradient(145deg,#fff0b5,#c88b2e)!important;color:#2a1908!important;box-shadow:0 0 22px #d69a3c88}
+.sub{color:#e5d2a6}
+main{max-width:760px}
+.hero{background:linear-gradient(135deg,#102c34ed,#101a2ded 55%,#392817dd)!important;border:1px solid #d6a34d99!important;box-shadow:0 18px 48px #0009,inset 0 0 28px #d49a3022}
+.hero:after{color:#f5d27d;opacity:.13}
+.eyebrow{color:#f3d17d}.hero h2{color:#f7d98c;text-shadow:0 3px 16px #d49a3c66}
+.gameCard,.score{background:linear-gradient(145deg,#132b31f5,#101b2af5 62%,#2a2017f5)!important;border:1px solid #d5a64d88!important;box-shadow:0 12px 34px #0008,inset 0 1px #fff2}
+.gameIcon{background:linear-gradient(145deg,#ffe6a0,#bd792b)!important;color:#241606;box-shadow:0 0 25px #dca64c88}
+button{border-radius:16px!important}
+.primary{background:linear-gradient(115deg,#ffe69a,#d69a36)!important;color:#281907!important;box-shadow:0 7px 24px #d79b3c55!important;border:1px solid #fff0b4!important}
+.cyanBtn{background:linear-gradient(115deg,#163c54,#257c88)!important;color:#fff4d9!important;border:1px solid #dfb75d88!important;box-shadow:0 6px 22px #167d8b44}
+.secondary{background:linear-gradient(145deg,#182a38,#101a27)!important;color:#f4dfb0!important;border:1px solid #c99a4c77!important}
+.roundTag,.pill{color:#f5d17d!important;border-color:#d3a34f88!important;background:#d4a34d13!important}
+.score{border-radius:19px!important}.score span{color:#f2dca9}.score strong{color:#f4cf79;text-shadow:0 0 14px #d69b3d55}
+.table{background:radial-gradient(ellipse at center,#451b1b 0,#2a1015 65%,#160e15 100%)!important;border:3px solid #a96c2b!important;border-radius:28px!important;box-shadow:0 0 0 2px #f0c56b44,0 16px 42px #000b,inset 0 0 34px #e4a33c22!important;padding:16px}
+.table:before{border:1px solid #e8bd6966!important;inset:7px!important}
+.tableHead,.tableFoot{color:#f0dfbd}.tableHead b,.endpoints{color:#f5d17d!important}
+.chainWrap{min-height:175px}
+.chain{gap:10px!important;padding:22px 8px 25px!important;align-items:center}
+.tile{width:47px!important;height:78px!important;flex-direction:column!important;gap:0!important;padding:4px!important;border-radius:11px!important;background:linear-gradient(145deg,#fff8df,#e7d5a7 58%,#c6a66b)!important;border:1px solid #fff0c2!important;box-shadow:0 4px 0 #88612e,0 8px 16px #0009,0 0 9px #f4cf7933!important;color:#172033!important}
+.tile:after{border:1px solid #b28b4a77!important}
+.half{width:100%!important;height:50%!important;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(3,1fr)!important}
+.half:first-child:after{right:5px!important;left:5px!important;top:auto!important;bottom:-1px!important;width:auto!important;height:1px!important;background:#8b6b3d!important}
+.pip{width:6px!important;height:6px!important;background:#172033!important}
+.hand{gap:12px!important;padding:12px 6px 19px!important;min-height:112px}
+.hand .tile{width:53px!important;height:88px!important;flex:0 0 auto!important}
+.hand .tile.selected{outline:3px solid #f6d47d!important;box-shadow:0 0 18px #f6d47d99,0 7px 0 #88612e!important}
+.handTitle{color:#f4dfb0!important}
+.status{color:#f5d17d!important;text-shadow:0 0 12px #d49a3c66}
+.actions{gap:9px!important}.actions button{min-height:52px!important;font-size:12px!important}
+.result{background:#2b2416!important;border:1px solid #d6a64d!important;color:#fff0c8!important}
+.help,.note{color:#c6bda9!important}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 8px #e8b95344}50%{box-shadow:0 0 18px #e8b95399}}
+.tile.selected{animation:goldPulse 1.2s ease-in-out infinite}
+@media(max-width:380px){.tile{width:43px!important;height:72px!important}.hand .tile{width:49px!important;height:82px!important}}
+
 </style>
 </head>
 <body>
