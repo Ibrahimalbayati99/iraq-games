@@ -213,6 +213,57 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 .chain .doubleTile .half{width:50%!important;height:100%!important}
 .chain .doubleTile .half:first-child:after{right:-1px!important;left:auto!important;top:4px!important;bottom:4px!important;width:1px!important;height:auto!important;background:#74849b!important}
 
+
+/* Domino orientation and number-consistent pip colors */
+.chain{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,70px)!important;
+ grid-auto-rows:70px!important;
+ justify-content:center!important;
+ align-content:start!important;
+ align-items:center!important;
+ justify-items:center!important;
+ gap:8px 5px!important;
+ width:100%!important;
+ min-height:150px!important;
+ height:auto!important;
+ max-height:none!important;
+ overflow:visible!important;
+ padding:12px 2px 16px!important;
+ direction:ltr!important;
+}
+.chain .tile{min-width:0!important;justify-self:center!important;align-self:center!important}
+.chain .tile:not(.doubleTile){
+ width:70px!important;height:43px!important;
+ flex-direction:row!important;
+}
+.chain .tile:not(.doubleTile) .half{width:50%!important;height:100%!important}
+.chain .tile:not(.doubleTile) .half:first-child:after{
+ right:-1px!important;left:auto!important;top:4px!important;bottom:4px!important;
+ width:1px!important;height:auto!important;background:#74849b!important;
+}
+.chain .tile.doubleTile{
+ width:43px!important;height:70px!important;
+ flex-direction:column!important;
+}
+.chain .tile.doubleTile .half{width:100%!important;height:50%!important}
+.chain .tile.doubleTile .half:first-child:after{
+ right:4px!important;left:4px!important;top:auto!important;bottom:-1px!important;
+ width:auto!important;height:1px!important;background:#74849b!important;
+}
+/* Same pip number always uses the same color, on every tile */
+.pipValue-1 .pip{background:#e53935!important}
+.pipValue-2 .pip{background:#1688e8!important}
+.pipValue-3 .pip{background:#19a65a!important}
+.pipValue-4 .pip{background:#f08b18!important}
+.pipValue-5 .pip{background:#923fca!important}
+.pipValue-6 .pip{background:#12a6a6!important}
+@media(max-width:380px){
+ .chain{grid-template-columns:repeat(auto-fit,70px)!important;grid-auto-rows:70px!important;gap:7px 2px!important}
+ .chain .tile:not(.doubleTile){width:66px!important;height:41px!important}
+ .chain .tile.doubleTile{width:41px!important;height:66px!important}
+}
+
 </style>
 </head>
 <body>
@@ -237,7 +288,7 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 <script>
 const $=id=>document.getElementById(id);let h=[],c=[],s=[],q=[],ys=0,cs=0,turn='you',passes=0,done=false,roundNo=1,soundOn=true,selected=-1;
 const pipMap={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-function makeHalf(n){let el=document.createElement('div');el.className='half';(pipMap[n]||[]).forEach(pos=>{let d=document.createElement('i');d.className='pip';d.style.gridArea=(Math.floor(pos/3)+1)+' / '+((pos%3)+1);el.appendChild(d)});return el}
+function makeHalf(n){let el=document.createElement('div');el.className='half pipValue-'+n;(pipMap[n]||[]).forEach(pos=>{let d=document.createElement('i');d.className='pip pipValue-'+n;d.style.gridArea=(Math.floor(pos/3)+1)+' / '+((pos%3)+1);el.appendChild(d)});return el}
 function makeTile(t,small=false){let el=document.createElement('div');el.className='tile pipTone-'+((t.a+t.b)%6)+(small?' small':'');if(small&&t.a===t.b)el.classList.add('doubleTile');el.append(makeHalf(t.a),makeHalf(t.b));return el}
 function beep(freq=520,dur=.07){if(!soundOn)return;try{let A=window.AudioContext||window.webkitAudioContext;if(!window.ctx)window.ctx=new A();let o=window.ctx.createOscillator(),g=window.ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.07,window.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,window.ctx.currentTime+dur);o.connect(g);g.connect(window.ctx.destination);o.start();o.stop(window.ctx.currentTime+dur)}catch(e){}}
 function buzz(){if(navigator.vibrate)navigator.vibrate(18)}
