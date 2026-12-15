@@ -630,6 +630,38 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 .chainRow.turnRight:before{right:-1px!important}
 .chainRow.turnLeft:before{left:-1px!important}
 
+
+/* Center-origin domino table: the first tile starts in the middle;
+   each legal move extends the selected left or right end. */
+.chain{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;padding:12px 4px!important;
+ direction:ltr!important;overflow:visible!important;
+}
+.chainRow{
+ position:relative!important;display:flex!important;flex-flow:row nowrap!important;
+ align-items:center!important;justify-content:center!important;gap:2px!important;
+ width:100%!important;min-width:100%!important;
+ height:36px!important;min-height:36px!important;flex:0 0 36px!important;
+ margin:0 auto!important;overflow:visible!important;
+}
+.chainRow.forward{flex-direction:row!important}
+.chainRow.reverse{flex-direction:row-reverse!important}
+.chainRow .tile{
+ flex:0 0 auto!important;margin:0!important;min-width:0!important;
+ width:36px!important;height:21px!important;padding:2px!important;
+}
+.chainRow .tile.doubleTile{width:21px!important;height:36px!important}
+.chainRow.turnRight:after,.chainRow.turnLeft:after,
+.chainRow.turnRight:before,.chainRow.turnLeft:before{display:none!important;content:none!important}
+.chain .emptyBoard{
+ width:100%!important;min-height:100px!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ text-align:center!important;
+}
+.chain .emptyBoard span{font-size:32px!important;margin-bottom:8px!important}
+.sideChoice{position:relative!important;z-index:4!important}
+
 </style>
 </head>
 <body>
@@ -665,7 +697,7 @@ function fits(t){return !q.length||[L(),R()].includes(t.a)||[L(),R()].includes(t
 function add(t,side){if(!q.length){q.push({...t});return}if(side==='L'){if(t.b===L())q.unshift({...t});else q.unshift({a:t.b,b:t.a})}else{if(t.a===R())q.push({...t});else q.push({a:t.b,b:t.a})}}
 function showResult(msg,who){done=true;let bonus=who==='you'?sum(c):who==='cpu'?sum(h):0;if(who==='you')ys+=bonus;else if(who==='cpu')cs+=bonus; $('result').classList.remove('hidden');$('result').innerHTML='<b style="font-size:18px">'+msg+'</b><br>نقاط الجولة: '+bonus+'<br>النتيجة '+ys+' — '+cs+'<br><button class="primary" id="again">العب جولة ثانية</button>'; $('again').onclick=start;render()}
 function finishIfNeeded(){if(!h.length){showResult('🎉 بطل! فزت بالجولة','you');return true}if(!c.length){showResult('🤖 الكمبيوتر فاز بالجولة','cpu');return true}if(passes>=2&&!s.length){let x=sum(h),y=sum(c);if(x<y){ys+=y-x;showResult('🏅 فزت بالنقاط','draw')}else if(y<x){cs+=x-y;showResult('🤖 الكمبيوتر فاز بالنقاط','draw')}else showResult('🤝 تعادل!','draw');return true}return false}
-function render(){$('ys').textContent=ys;$('cs').textContent=cs;$('cc').textContent=c.length;$('sc').textContent=s.length;$('hc').textContent=h.length+' قطع';$('round').textContent='الجولة '+roundNo;$('hand').innerHTML='';h.forEach((t,i)=>{let el=makeTile(t);if(i===selected)el.classList.add('selected');el.onclick=()=>play(i);$('hand').appendChild(el)});$('chain').innerHTML='';if(q.length){const chainEl=$('chain');const available=chainEl.clientWidth||300;let rows=[],current=[],used=0;for(const t of q){const w=t.a===t.b?21:36;if(current.length&&used+w>available-2){rows.push(current);current=[];used=0}current.push(t);used+=w}if(current.length)rows.push(current);rows.forEach((items,rowIndex)=>{const row=document.createElement('div');row.className='chainRow '+(rowIndex%2?'reverse':'forward');if(rowIndex<rows.length-1)row.classList.add(rowIndex%2?'turnLeft':'turnRight');if(rowIndex===rows.length-1)row.classList.add('lastRow');items.forEach(t=>row.appendChild(makeTile(t,true)));chainEl.appendChild(row)})}else $('chain').innerHTML='<div class="emptyBoard"><span>🁣</span>ابدأ الجولة وضع أول قطعة</div>';$('le').textContent='الطرف الأيسر · '+(q.length?L():'—');$('re').textContent='الطرف الأيمن · '+(q.length?R():'—');$('draw').disabled=turn!=='you'||done||!s.length;$('pass').disabled=turn!=='you'||done||s.length>0||h.some(fits);$('new').disabled=turn==='cpu'&&!done}
+function render(){$('ys').textContent=ys;$('cs').textContent=cs;$('cc').textContent=c.length;$('sc').textContent=s.length;$('hc').textContent=h.length+' قطع';$('round').textContent='الجولة '+roundNo;$('hand').innerHTML='';h.forEach((t,i)=>{let el=makeTile(t);if(i===selected)el.classList.add('selected');el.onclick=()=>play(i);$('hand').appendChild(el)});$('chain').innerHTML='';if(q.length){const chainEl=$('chain');const available=chainEl.clientWidth||300;let rows=[],current=[],used=0;for(const t of q){const w=t.a===t.b?21:36;if(current.length&&used+w+2>available-8){rows.push(current);current=[];used=0}current.push(t);used+=w+2}if(current.length)rows.push(current);rows.forEach((items,rowIndex)=>{const row=document.createElement('div');row.className='chainRow '+(rowIndex%2?'reverse':'forward');if(rowIndex<rows.length-1)row.classList.add(rowIndex%2?'turnLeft':'turnRight');items.forEach(t=>row.appendChild(makeTile(t,true)));chainEl.appendChild(row)})}else $('chain').innerHTML='<div class="emptyBoard"><span>🁣</span>ابدأ الجولة وضع أول قطعة</div>';$('le').textContent='الطرف الأيسر · '+(q.length?L():'—');$('re').textContent='الطرف الأيمن · '+(q.length?R():'—');$('draw').disabled=turn!=='you'||done||!s.length;$('pass').disabled=turn!=='you'||done||s.length>0||h.some(fits);$('new').disabled=turn==='cpu'&&!done}
 function start(){let a=[];for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)a.push({a:i,b:j});a=shuffle(a);h=a.splice(0,7);c=a.splice(0,7);s=a;q=[];turn='you';passes=0;done=false;selected=-1;$('sideChoice').classList.add('hidden');$('result').classList.add('hidden');$('status').textContent='دورك! اختر قطعة مناسبة.';$('roundScore').textContent='بالتوفيق!';render();beep(620,.08)}
 function play(i){if(turn!=='you'||done)return;let t=h[i];if(!fits(t)){$('sideChoice').classList.add('hidden');selected=-1;$('status').textContent='❌ هذه القطعة لا تطابق الطرفين. جرّب غيرها.';beep(170,.08);return}const canL=q.length>0&&(t.a===L()||t.b===L());const canR=q.length>0&&(t.a===R()||t.b===R());if(canL&&canR){selected=i;$('status').textContent='القطعة تطابق الطرفين؛ اختر جهة اللعب.';$('sideChoice').classList.remove('hidden');render();return}commitPlay(i,canL?'L':'R')}
 function commitPlay(i,side){if(turn!=='you'||done||!h[i])return;const t=h[i];$('sideChoice').classList.add('hidden');add(t,side);h.splice(i,1);passes=0;selected=-1;buzz();beep(690,.07);if(finishIfNeeded())return;turn='cpu';$('status').textContent='🤖 الكمبيوتر يفكر...';render();setTimeout(cpuMove,650)}
