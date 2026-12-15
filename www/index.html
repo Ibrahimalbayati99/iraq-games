@@ -947,11 +947,13 @@ function renderDominoChain(chainEl){
   if(index>=q.length)break;
   // Place a vertical domino exactly between rows: its top/bottom edges touch
   // the previous and next horizontal rows without covering either row.
-  const endpoint=lastX+dir*tileW/2;
-  const turnY=y+tileH/2+turnH/2;
+  // Turn at the corner: the vertical domino touches the previous and
+  // following horizontal domino at their matching corner points.
+  const endpoint=lastX+dir*(tileW/2+turnW/2);
+  const turnY=y+(turnH/2-tileH/2);
   place(q[index++],endpoint,turnY,true,false);
-  y+=tileH+turnH;
-  startX=endpoint;
+  y+=tileW;
+  startX=endpoint+dir*(tileW/2-turnW/2);
   dir=-dir;
   row++;
  }
