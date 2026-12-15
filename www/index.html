@@ -934,7 +934,7 @@ function renderDominoChain(chainEl){
   chainEl.appendChild(el);
  };
  while(index<q.length){
-  const limit=dir>0?W-margin-turnW/2:margin+turnW/2;
+  const limit=dir>0?W-margin-turnW/2-tileW/2:margin+turnW/2+tileW/2;
   const stepCount=Math.max(1,Math.floor(Math.abs(limit-startX)/tileW)+1);
   const remaining=q.length-index;
   const horizontalCount=Math.min(remaining,stepCount);
