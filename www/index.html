@@ -199,6 +199,18 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
  .hand{grid-template-columns:repeat(auto-fit,minmax(39px,1fr))!important}
  .hand .tile{height:72px!important}
 }
+\n
+.matchBar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0 9px;padding:7px 9px;border:1px solid #d5a34d88;border-radius:17px;background:linear-gradient(90deg,#08172a,#152c43,#08172a);box-shadow:0 4px 14px #0007}
+.matchPlayer{display:flex;align-items:center;gap:7px;min-width:0}
+.matchPlayer .avatar{width:32px;height:32px;border:2px solid #e8bd63;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#294b6a,#0a1a2b);color:#ffe09a;font-size:18px}
+.matchPlayer b{display:block;font-size:11px;color:#fff0c9}
+.matchPlayer small{display:block;font-size:10px;color:#f4c45f;margin-top:2px}
+.youPlayer{margin-inline-start:auto}
+.matchTools{display:flex;gap:5px;color:#ffd779;font-size:15px}
+.matchTools span{width:25px;height:25px;display:grid;place-items:center;border:1px solid #d6a44e;border-radius:7px;background:#0b1a2b}
+.chain .doubleTile{width:70px!important;height:43px!important;justify-self:center;align-self:center}
+.chain .doubleTile .half{width:50%!important;height:100%!important}
+.chain .doubleTile .half:first-child:after{right:-1px!important;left:auto!important;top:4px!important;bottom:4px!important;width:1px!important;height:auto!important;background:#74849b!important}
 \n</style>
 </head>
 <body>
@@ -211,7 +223,7 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 </section>
 <section id="game" class="hidden">
  <div class="topline"><button class="secondary mini" id="back">‹ رجوع</button><span class="roundTag" id="round">الجولة 1</span><button class="secondary mini" id="sound">🔊 الصوت</button></div>
- <div class="scoreRow"><div class="score"><span>⭐ أنت</span><strong id="ys">0</strong></div><div class="score"><span>🤖 الكمبيوتر</span><strong id="cs">0</strong></div></div>
+ <div class="matchBar"><div class="matchPlayer"><span class="avatar">♟</span><span><b>حسين</b><small>⭐ 1400</small></span></div><div class="matchPlayer youPlayer"><span class="avatar">♟</span><span><b>أنت</b><small>⭐ 1800</small></span></div><div class="matchTools"><span>💬</span><span>🔊</span><span>⚙</span></div></div><div class="scoreRow"><div class="score"><span>⭐ أنت</span><strong id="ys">0</strong></div><div class="score"><span>🤖 الكمبيوتر</span><strong id="cs">0</strong></div></div>
  <div class="table"><div class="tableHead"><span>🤖 قطع الخصم <b id="cc">7</b></span><span>🂠 السحب <b id="sc">14</b></span></div><div class="chainWrap"><div class="chain" id="chain"><div class="emptyBoard"><span>🁣</span>ابدأ الجولة وضع أول قطعة</div></div></div><div class="endpoints"><span id="le">الطرف الأيسر · —</span><span id="re">الطرف الأيمن · —</span></div><div class="tableFoot"><span>🏆 الهدف: 100 نقطة</span><span id="roundScore">جولة ممتعة!</span></div></div>
  <div class="status" id="status">دورك! اختر قطعة مناسبة.</div>
  <div class="handTitle"><b>قطعك</b><span class="pill" id="hc">7 قطع</span></div><div class="hand" id="hand"></div>
@@ -224,7 +236,7 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 const $=id=>document.getElementById(id);let h=[],c=[],s=[],q=[],ys=0,cs=0,turn='you',passes=0,done=false,roundNo=1,soundOn=true,selected=-1;
 const pipMap={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function makeHalf(n){let el=document.createElement('div');el.className='half';(pipMap[n]||[]).forEach(pos=>{let d=document.createElement('i');d.className='pip';d.style.gridArea=(Math.floor(pos/3)+1)+' / '+((pos%3)+1);el.appendChild(d)});return el}
-function makeTile(t,small=false){let el=document.createElement('div');el.className='tile pipTone-'+((t.a+t.b)%6)+(small?' small':'');el.append(makeHalf(t.a),makeHalf(t.b));return el}
+function makeTile(t,small=false){let el=document.createElement('div');el.className='tile pipTone-'+((t.a+t.b)%6)+(small?' small':'');if(small&&t.a===t.b)el.classList.add('doubleTile');el.append(makeHalf(t.a),makeHalf(t.b));return el}
 function beep(freq=520,dur=.07){if(!soundOn)return;try{let A=window.AudioContext||window.webkitAudioContext;if(!window.ctx)window.ctx=new A();let o=window.ctx.createOscillator(),g=window.ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.07,window.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,window.ctx.currentTime+dur);o.connect(g);g.connect(window.ctx.destination);o.start();o.stop(window.ctx.currentTime+dur)}catch(e){}}
 function buzz(){if(navigator.vibrate)navigator.vibrate(18)}
 const sum=a=>a.reduce((n,t)=>n+t.a+t.b,0),L=()=>q[0].a,R=()=>q[q.length-1].b;
