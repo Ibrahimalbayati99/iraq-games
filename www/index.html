@@ -88,10 +88,60 @@ button{border-radius:16px!important}
  .chain .tile{width:43px!important;height:72px!important}
 }
 
+
+/* Exact-match inspired premium Iraq Games cabinet */
+:root{--gold:#ffd46f;--white:#fff2d4;--muted:#d8c7a2;--cyan:#ffd46f}
+body{background:radial-gradient(ellipse at 50% 6%,#29395b 0,#111b35 35%,#050b19 78%)!important}
+body:before{width:100vw;height:240px;left:0;top:0;border-radius:0;filter:none;opacity:.9;background:linear-gradient(180deg,#111a38 0%,#65436a 43%,#d27b42 64%,#132236 78%,transparent 100%);z-index:0}
+body:after{width:100vw;height:100vh;right:0;bottom:0;border-radius:0;filter:none;opacity:.18;background:repeating-linear-gradient(115deg,transparent 0 45px,#b57a2b 46px 48px,transparent 49px 90px)}
+header.iraqHeader{height:190px;position:relative;overflow:hidden;padding:24px 12px 13px;background:linear-gradient(180deg,#080f26dd,#17243ddd 72%,#1b2430)!important;border-bottom:3px solid #d79a37;box-shadow:0 8px 24px #000b}
+.iraqHeader .skyline{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#111b3a 0%,#6b4261 48%,#e08b50 68%,#1a2937 75%,#0b1726 100%);z-index:0}
+.iraqHeader .skyline:before{content:"";position:absolute;left:-30px;top:0;width:175px;height:120px;background:linear-gradient(160deg,#bd202d 0 33%,#fff 34% 66%,#111 67%);clip-path:polygon(0 0,100% 0,78% 100%,0 70%);filter:drop-shadow(0 4px 8px #000)}
+.iraqHeader .flag{position:absolute;left:27px;top:56px;z-index:1;color:#168344;font-weight:bold;font-size:14px;transform:rotate(-13deg);text-shadow:0 1px #fff}
+.iraqHeader .tower{position:absolute;right:34px;bottom:20px;font-size:80px;color:#d9a14d;text-shadow:0 0 12px #ffbd55}
+.iraqHeader .palms{position:absolute;left:0;right:0;bottom:8px;color:#142b23;font-size:38px;letter-spacing:18px;text-align:center;opacity:.9}
+.iraqHeader .logo,.iraqHeader .sub,.iraqHeader .gameName{position:relative;z-index:2}
+.iraqHeader .logo{font-size:29px;color:#ffd66d;text-shadow:0 2px 2px #4b2500,0 0 15px #f4a62e;gap:8px}
+.iraqHeader .logoMark{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#fff1b0,#c37b1e)!important;border:2px solid #ffdf8a;color:#392006!important}
+.iraqHeader .sub{margin-top:0;color:#fff0c3;font-weight:bold;letter-spacing:3px}
+.gameName{display:inline-block;margin-top:8px;padding:7px 34px;border-radius:30px;border:2px solid #e9b64f;background:linear-gradient(90deg,#170d0d,#3b1d13,#170d0d);box-shadow:0 0 14px #e6a52f;color:#ffd66d;font-size:20px;font-weight:bold}
+main{max-width:760px;padding:10px 9px 28px}
+#game .topline{margin:0 0 9px}
+.scoreRow{gap:8px;margin-bottom:10px}
+.score{border:2px solid #d69a3e!important;border-radius:24px!important;background:linear-gradient(145deg,#07162c,#172a43 65%,#351b19)!important;box-shadow:0 0 12px #d79a3955,inset 0 1px #fff4!important;padding:10px 14px}
+.score span{color:#ffe2a1;font-size:13px}.score strong{font-size:29px;color:#ffd44f}
+.table{padding:14px 10px 12px!important;border:4px solid #d9942f!important;border-radius:28px!important;background:radial-gradient(ellipse at center,#6b080d 0,#3a070b 70%,#21090e 100%)!important;box-shadow:0 0 0 2px #ffe08a,0 0 20px #e5a331aa,0 14px 35px #000c,inset 0 0 25px #ffbb382b!important}
+.table:before{inset:6px!important;border:2px solid #f6c85d99!important;border-radius:20px!important}
+.tableHead,.tableFoot{position:relative;z-index:1;color:#fff0cb;font-weight:bold}
+.tableHead span{background:linear-gradient(90deg,#140b0b,#3d1b12);border:1px solid #d99e3e;border-radius:20px;padding:6px 10px;box-shadow:0 0 8px #d99e3e55}
+.tableHead b,.endpoints{color:#ffd75d!important}
+.chainWrap{min-height:230px!important;padding:10px 0 14px!important}
+.chain{grid-template-columns:repeat(auto-fit,minmax(39px,47px))!important;grid-auto-rows:78px!important;gap:9px 7px!important;justify-content:center!important;padding:14px 2px 16px!important}
+.chain .tile{width:47px!important;height:78px!important}
+.endpoints{font-weight:bold}
+.tableFoot{justify-content:center!important;color:#ffe078!important;font-size:13px!important}
+.handTitle{color:#ffe2a0!important;font-weight:bold;margin-top:18px}
+.hand{border:2px solid #d99b3e;border-radius:24px;background:linear-gradient(180deg,#24180d,#090d19);box-shadow:0 0 14px #e0a43b77;padding:12px 8px 16px!important;justify-content:space-around;min-height:115px}
+.hand .tile{width:48px!important;height:84px!important}
+.actions{margin-top:12px;gap:8px}
+.actions button{border:2px solid #f2c45d!important;border-radius:28px!important;min-height:54px;box-shadow:0 0 12px #dca13f66;font-size:13px!important}
+.actions .primary{background:linear-gradient(180deg,#fff16b,#f5a900)!important;color:#261400!important}
+.actions .cyanBtn{background:linear-gradient(180deg,#25caff,#0054b9)!important;color:white!important;border-color:#75e5ff!important}
+.actions .secondary{background:linear-gradient(180deg,#7d37b9,#24104d)!important;color:#fff!important;border-color:#d69aff!important}
+.status{font-weight:bold;color:#ffda76!important}
+@media(max-width:380px){
+ header.iraqHeader{height:176px}
+ .iraqHeader .logo{font-size:25px}
+ .gameName{font-size:18px;padding:6px 26px}
+ .chain{grid-template-columns:repeat(auto-fit,minmax(37px,43px))!important;grid-auto-rows:72px!important}
+ .chain .tile{width:43px!important;height:72px!important}
+ .hand .tile{width:44px!important;height:78px!important}
+}
+
 </style>
 </head>
 <body>
-<header><div class="logo"><span class="logoMark">✦</span><span>ألعاب العراق</span></div><div class="sub">IRAQ GAMES · العب · تحدَّ · استمتع</div></header>
+<header class="iraqHeader"><div class="skyline"><span class="flag">الله أكبر</span><span class="tower">𖤍</span><span class="palms">♣　♣　♣</span></div><div class="logo"><span class="logoMark">♛</span><span>ألعاب العراق</span></div><div class="sub">IRAQ GAMES</div><div class="gameName">🁣　دومينو</div></header>
 <main>
 <section id="home">
  <div class="hero"><div class="eyebrow">تحدّي الذكاء والتركيز</div><h2>اللعب صار أحلى ✨</h2><p>دومينو بتصميم عصري، قطع ثلاثية الأبعاد، ومنافسة حماسية ضد الكمبيوتر. جهّز خطتك وخلّ الفوز إلك!</p></div>
