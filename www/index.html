@@ -735,6 +735,49 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
  .hand .pip{width:4.8px!important;height:4.8px!important}
 }
 
+
+/* Center-origin domino snake: first tile starts at board center, later rows connect edge-to-edge */
+.chain{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:0!important;width:100%!important;
+ min-height:330px!important;padding:18px 4px!important;overflow:visible!important;
+}
+.chainRow{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;min-width:100%!important;height:38px!important;
+ min-height:38px!important;flex:0 0 38px!important;gap:2px!important;
+ margin:0!important;position:relative!important;overflow:visible!important;
+}
+.chainRow:first-child{
+ padding-left:50%!important;box-sizing:border-box!important;
+ justify-content:flex-start!important;
+}
+.chainRow.forward{flex-direction:row!important}
+.chainRow.reverse{flex-direction:row-reverse!important}
+.chainRow.turnRight:after,.chainRow.turnLeft:after{
+ display:block!important;content:""!important;position:absolute!important;
+ top:18px!important;height:38px!important;width:0!important;
+ z-index:12!important;pointer-events:none!important;
+}
+.chainRow.turnRight:after{right:0!important;border-right:3px solid #d8aa4c!important}
+.chainRow.turnLeft:after{left:0!important;border-left:3px solid #d8aa4c!important}
+.chainRow.turnRight:before,.chainRow.turnLeft:before{
+ display:block!important;content:""!important;position:absolute!important;
+ top:17px!important;width:7px!important;height:3px!important;
+ background:#d8aa4c!important;z-index:12!important;
+}
+.chainRow.turnRight:before{right:0!important}
+.chainRow.turnLeft:before{left:0!important}
+.chainRow .tile:not(.doubleTile){width:29px!important;height:17px!important}
+.chainRow .tile.doubleTile{width:17px!important;height:29px!important}
+.chainRow .pip{width:3.7px!important;height:3.7px!important}
+@media(max-width:380px){
+ .chainRow{height:36px!important;min-height:36px!important;flex-basis:36px!important}
+ .chainRow .tile:not(.doubleTile){width:27px!important;height:16px!important}
+ .chainRow .tile.doubleTile{width:16px!important;height:27px!important}
+ .chainRow.turnRight:after,.chainRow.turnLeft:after{top:17px!important;height:36px!important}
+}
+
 </style>
 </head>
 <body>
@@ -770,7 +813,7 @@ function fits(t){return !q.length||[L(),R()].includes(t.a)||[L(),R()].includes(t
 function add(t,side){if(!q.length){q.push({...t});return}if(side==='L'){if(t.b===L())q.unshift({...t});else q.unshift({a:t.b,b:t.a})}else{if(t.a===R())q.push({...t});else q.push({a:t.b,b:t.a})}}
 function showResult(msg,who){done=true;let bonus=who==='you'?sum(c):who==='cpu'?sum(h):0;if(who==='you')ys+=bonus;else if(who==='cpu')cs+=bonus; $('result').classList.remove('hidden');$('result').innerHTML='<b style="font-size:18px">'+msg+'</b><br>نقاط الجولة: '+bonus+'<br>النتيجة '+ys+' — '+cs+'<br><button class="primary" id="again">العب جولة ثانية</button>'; $('again').onclick=start;render()}
 function finishIfNeeded(){if(!h.length){showResult('🎉 بطل! فزت بالجولة','you');return true}if(!c.length){showResult('🤖 الكمبيوتر فاز بالجولة','cpu');return true}if(passes>=2&&!s.length){let x=sum(h),y=sum(c);if(x<y){ys+=y-x;showResult('🏅 فزت بالنقاط','draw')}else if(y<x){cs+=x-y;showResult('🤖 الكمبيوتر فاز بالنقاط','draw')}else showResult('🤝 تعادل!','draw');return true}return false}
-function render(){$('ys').textContent=ys;$('cs').textContent=cs;$('cc').textContent=c.length;$('sc').textContent=s.length;$('hc').textContent=h.length+' قطع';$('round').textContent='الجولة '+roundNo;$('hand').innerHTML='';h.forEach((t,i)=>{let el=makeTile(t);if(turn==='you'&&!done&&fits(t))el.classList.add('playable');if(i===selected)el.classList.add('selected');el.onpointerdown=e=>beginTileDrag(e,i,el);el.onclick=()=>{if(suppressTileClick){suppressTileClick=false;return}play(i)};$('hand').appendChild(el)});$('chain').innerHTML='';if(q.length){const chainEl=$('chain');const available=chainEl.clientWidth||300;let rows=[],current=[],used=0;for(const t of q){const w=t.a===t.b?21:36;if(current.length&&used+w+2>available-8){rows.push(current);current=[];used=0}current.push(t);used+=w+2}if(current.length)rows.push(current);rows.forEach((items,rowIndex)=>{const row=document.createElement('div');row.className='chainRow '+(rowIndex%2?'reverse':'forward');if(rowIndex<rows.length-1)row.classList.add(rowIndex%2?'turnLeft':'turnRight');items.forEach(t=>row.appendChild(makeTile(t,true)));chainEl.appendChild(row)})}else $('chain').innerHTML='<div class="emptyBoard"><span>🁣</span>ابدأ الجولة وضع أول قطعة</div>';$('le').textContent='الطرف الأيسر · '+(q.length?L():'—');$('re').textContent='الطرف الأيمن · '+(q.length?R():'—');$('draw').disabled=turn!=='you'||done||!s.length;$('pass').disabled=turn!=='you'||done||s.length>0||h.some(fits);$('new').disabled=turn==='cpu'&&!done;$('draw').classList.toggle('drawHint',turn==='you'&&!done&&h.length>0&&!h.some(fits)&&s.length>0);if(turn==='you'&&!done&&h.length>0&&!h.some(fits)){ $('status').textContent=s.length?'⬇ ما عندك قطعة مناسبة — اسحب قطعة من الرزمة.':'ما عندك حركة متاحة — مرّر الدور.'; }}
+function render(){$('ys').textContent=ys;$('cs').textContent=cs;$('cc').textContent=c.length;$('sc').textContent=s.length;$('hc').textContent=h.length+' قطع';$('round').textContent='الجولة '+roundNo;$('hand').innerHTML='';h.forEach((t,i)=>{let el=makeTile(t);if(turn==='you'&&!done&&fits(t))el.classList.add('playable');if(i===selected)el.classList.add('selected');el.onpointerdown=e=>beginTileDrag(e,i,el);el.onclick=()=>{if(suppressTileClick){suppressTileClick=false;return}play(i)};$('hand').appendChild(el)});$('chain').innerHTML='';if(q.length){const chainEl=$('chain');const available=chainEl.clientWidth||300;let rows=[],current=[],used=0;for(const t of q){const w=(t.a===t.b?17:29)+2;const limit=rows.length===0?available*.48:available-8;if(current.length&&used+w>limit){rows.push(current);current=[];used=0}current.push(t);used+=w}if(current.length)rows.push(current);rows.forEach((items,rowIndex)=>{const row=document.createElement('div');row.className='chainRow '+(rowIndex%2?'reverse':'forward');if(rowIndex<rows.length-1)row.classList.add(rowIndex%2?'turnLeft':'turnRight');items.forEach(t=>row.appendChild(makeTile(t,true)));chainEl.appendChild(row)})}else $('chain').innerHTML='<div class="emptyBoard"><span>🁣</span>ابدأ الجولة وضع أول قطعة</div>';$('le').textContent='الطرف الأيسر · '+(q.length?L():'—');$('re').textContent='الطرف الأيمن · '+(q.length?R():'—');$('draw').disabled=turn!=='you'||done||!s.length;$('pass').disabled=turn!=='you'||done||s.length>0||h.some(fits);$('new').disabled=turn==='cpu'&&!done;$('draw').classList.toggle('drawHint',turn==='you'&&!done&&h.length>0&&!h.some(fits)&&s.length>0);if(turn==='you'&&!done&&h.length>0&&!h.some(fits)){ $('status').textContent=s.length?'⬇ ما عندك قطعة مناسبة — اسحب قطعة من الرزمة.':'ما عندك حركة متاحة — مرّر الدور.'; }}
 function start(){let a=[];for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)a.push({a:i,b:j});a=shuffle(a);h=a.splice(0,7);c=a.splice(0,7);s=a;q=[];turn='you';passes=0;done=false;selected=-1;$('sideChoice').classList.add('hidden');$('result').classList.add('hidden');$('status').textContent='دورك! اختر قطعة مناسبة.';$('roundScore').textContent='بالتوفيق!';render();beep(620,.08)}
 function play(i){if(turn!=='you'||done)return;let t=h[i];if(!fits(t)){$('sideChoice').classList.add('hidden');selected=-1;$('status').textContent='❌ هذه القطعة لا تطابق الطرفين. جرّب غيرها.';beep(170,.08);return}const canL=q.length>0&&(t.a===L()||t.b===L());const canR=q.length>0&&(t.a===R()||t.b===R());if(canL&&canR){selected=i;$('status').textContent='اسحب القطعة إلى الطرف الذي تختاره، أو المس الطرف المناسب.';$('sideChoice').classList.add('hidden');render();return}commitPlay(i,canL?'L':'R')}
 function commitPlay(i,side){if(turn!=='you'||done||!h[i])return;const t=h[i];$('sideChoice').classList.add('hidden');add(t,side);h.splice(i,1);passes=0;selected=-1;buzz();beep(690,.07);if(finishIfNeeded())return;turn='cpu';$('status').textContent='🤖 الكمبيوتر يفكر...';render();setTimeout(cpuMove,650)}
