@@ -1000,7 +1000,7 @@ function renderDominoChain(chainEl){
   chainEl.appendChild(el);
  };
  while(index<q.length){
-  const minX=tileW/2+turnW+2,maxX=W-tileW/2-turnW-2;
+  const minX=tileW/2+turnW+7,maxX=W-tileW/2-turnW-7;
   const limit=dir>0?maxX:minX;
   const count=Math.max(1,Math.floor(Math.abs(limit-startX)/tileW)+1);
   const rowCount=Math.min(q.length-index,count);
