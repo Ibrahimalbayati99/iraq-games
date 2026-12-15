@@ -689,6 +689,23 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 @keyframes drawNudge{to{transform:translateY(-3px);filter:brightness(1.25)}}
 #sideChoice{display:none!important}
 
+
+/* Board rows must form one continuous back-and-forth snake */
+.chain{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:12px 4px!important}
+.chainRow{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-width:100%!important;height:36px!important;min-height:36px!important;flex:0 0 36px!important;gap:2px!important;margin:0!important;position:relative!important}
+.chainRow.forward{flex-direction:row!important}
+.chainRow.reverse{flex-direction:row-reverse!important}
+.chainRow.turnRight:after,.chainRow.turnLeft:after{display:block!important;content:""!important;position:absolute!important;top:18px!important;height:36px!important;width:0!important;z-index:9!important;pointer-events:none!important}
+.chainRow.turnRight:after{right:0!important;border-right:3px solid #d8aa4c!important}
+.chainRow.turnLeft:after{left:0!important;border-left:3px solid #d8aa4c!important}
+.chainRow.turnRight:before,.chainRow.turnLeft:before{display:block!important;content:""!important;position:absolute!important;top:17px!important;width:7px!important;height:3px!important;background:#d8aa4c!important;z-index:9!important}
+.chainRow.turnRight:before{right:0!important}
+.chainRow.turnLeft:before{left:0!important}
+.chainRow .tile:not(.doubleTile){width:32px!important;height:19px!important}
+.chainRow .tile.doubleTile{width:19px!important;height:32px!important}
+.chainRow .pip{width:4px!important;height:4px!important}
+@media(max-width:380px){.chainRow{height:34px!important;min-height:34px!important;flex-basis:34px!important}.chainRow .tile:not(.doubleTile){width:30px!important;height:18px!important}.chainRow .tile.doubleTile{width:18px!important;height:30px!important}.chainRow.turnRight:after,.chainRow.turnLeft:after{top:17px!important;height:34px!important}}
+
 </style>
 </head>
 <body>
