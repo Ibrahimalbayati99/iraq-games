@@ -798,6 +798,50 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
  .chainRow .tile.doubleTile{width:16px!important;height:27px!important}
 }
 
+
+/* Refined domino path, uniform ivory tiles and balanced pips */
+.chainRow{
+ justify-content:space-between!important;
+ gap:0!important;
+}
+.chainRow:first-child{
+ padding-left:50%!important;
+ padding-right:2px!important;
+ box-sizing:border-box!important;
+ justify-content:space-between!important;
+}
+.chainRow.forward{flex-direction:row!important}
+.chainRow.reverse{flex-direction:row-reverse!important}
+.chainRow .tile{
+ background:linear-gradient(145deg,#ffffff 0%,#f4f6fa 58%,#dce3ec 100%)!important;
+ border:1px solid #ffffff!important;
+ box-shadow:0 1px 0 #8998ad,0 2px 5px #0007!important;
+ color:#17243b!important;
+}
+.chainRow .tile:after{border:1px solid #9aa8ba88!important}
+.chainRow .tile .half{background:transparent!important}
+.chainRow .tile .pip{
+ width:3px!important;height:3px!important;min-width:3px!important;min-height:3px!important;
+ border-radius:50%!important;box-shadow:inset 0 1px 1px #0003!important;
+}
+.chainRow .tile .half:first-child:after{
+ background:#8b98a9!important;opacity:.8!important;
+}
+.chainConnector{z-index:1!important}
+.chainConnector path{
+ stroke:#d8aa4c!important;stroke-width:2.2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.chainRow .tile{z-index:2!important}
+.hand .tile{
+ background:linear-gradient(145deg,#ffffff 0%,#f4f6fa 58%,#dce3ec 100%)!important;
+}
+.hand .tile .pip{width:4.4px!important;height:4.4px!important}
+@media(max-width:380px){
+ .chainRow .tile .pip{width:2.8px!important;height:2.8px!important;min-width:2.8px!important;min-height:2.8px!important}
+ .hand .tile .pip{width:4.1px!important;height:4.1px!important}
+}
+
 </style>
 </head>
 <body>
