@@ -737,7 +737,7 @@ function beginTileDrag(e,i,el){
  dragGhost=el.cloneNode(true);dragGhost.classList.add('dragGhost');
  dragGhost.style.left=e.clientX+'px';dragGhost.style.top=e.clientY+'px';
  document.body.appendChild(dragGhost);el.classList.add('dragSource');
- $('endpoints').classList.add('dropReady');
+ document.querySelector('.endpoints').classList.add('dropReady');
  try{el.setPointerCapture(e.pointerId)}catch(_){}
  e.preventDefault();
 }
@@ -751,7 +751,7 @@ document.addEventListener('pointerup',e=>{
  const i=dragIndex, moved=dragMoved;
  const tile=$('hand').children[i];if(tile)tile.classList.remove('dragSource');
  if(dragGhost){dragGhost.remove();dragGhost=null}
- dragIndex=-1;$('endpoints').classList.remove('dropReady');
+ dragIndex=-1;document.querySelector('.endpoints').classList.remove('dropReady');
  if(moved){
   suppressTileClick=true;setTimeout(()=>suppressTileClick=false,250);
   if(turn==='you'&&!done&&h[i]&&fits(h[i])){
