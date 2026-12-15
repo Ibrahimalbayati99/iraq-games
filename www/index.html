@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#082b22"><title>ألعاب العراق</title>
+<style>
+:root{--bg:#061b16;--green:#0d4938;--gold:#e8c477;--cream:#f7f0df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#174b3c,var(--bg) 70%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:18px;text-align:center;border-bottom:1px solid #d8b96d55;background:#061914aa}h1{color:var(--gold);margin:0;font-size:25px}.sub{font-size:11px;color:#b9c9bd;margin-top:5px}
+main{max-width:720px;margin:auto;padding:16px}.brand,.card{border:1px solid #d8b96d66;border-radius:20px;background:linear-gradient(145deg,#104536,#06251d);padding:22px;text-align:center;box-shadow:0 12px 32px #0005}.brand{margin:10px 0 18px}.brand h2{color:var(--gold);font-size:32px;margin:10px 0}.brand p,.muted{color:#c2d4c9;font-size:13px;line-height:1.7}
+button{border:0;border-radius:12px;padding:13px 16px;font:bold 14px Tahoma;cursor:pointer}.gold{background:var(--gold);color:#292012}.soft{background:#ffffff16;color:var(--cream);border:1px solid #ffffff2a}.full{width:100%}.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.score{background:#ffffff10;border:1px solid #ffffff20;border-radius:13px;padding:12px}.score b{display:block;color:var(--gold);font-size:23px;margin-top:5px}
+.table{background:linear-gradient(145deg,#0e5945,#073629);border:7px solid #56391f;border-radius:22px;min-height:220px;padding:15px;display:flex;flex-direction:column;justify-content:center;gap:14px}.bar{display:flex;justify-content:space-between;font-size:12px;color:#d8e5dc}.chain,.hand{display:flex;gap:7px;overflow-x:auto;align-items:center;padding:10px 2px;min-height:65px}.tile{flex:0 0 auto;width:62px;height:36px;border-radius:7px;background:linear-gradient(145deg,#fff9e9,#e7dcc2);color:#17251e;display:flex;align-items:center;justify-content:space-evenly;box-shadow:0 3px 0 #a99a7b;font-weight:bold}.tile i{height:25px;width:1px;background:#8d846e}.tile b{font-size:19px}.hand .tile{cursor:pointer}.hand .tile:active{outline:3px solid var(--gold)}.status{text-align:center;color:var(--gold);min-height:30px;margin:10px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.actions button{padding:12px 4px;font-size:12px}.hidden{display:none!important}.note{text-align:center;color:#a9c4b9;font-size:11px;line-height:1.8;margin:15px}
+</style>
+</head>
+<body>
+<header><h1>ألعاب العراق</h1><div class="sub">IRAQ GAMES · العب · تحدَّ · استمتع</div></header>
+<main>
+<section id="home">
+ <div class="brand"><div style="letter-spacing:4px;color:#d7bd79;font-size:12px">IRAQ GAMES</div><h2>ألعاب العراق</h2><p>ألعاب ممتعة بلمسة عراقية وتصميم أخضر وذهبي</p></div>
+ <div class="card"><div style="font-size:66px">🁣</div><h2 style="color:var(--gold)">دومينو العراق</h2><p class="muted">العب جولة دومينو ضد الكمبيوتر دون الحاجة إلى الإنترنت.</p><button class="gold full" id="open">العب الآن</button></div>
+ <p class="note">هذه النسخة الأولى. ستضاف ألعاب أخرى واللعب الجماعي في تحديثات لاحقة.</p>
+</section>
+<section id="game" class="hidden">
+ <button class="soft" id="back">رجوع</button>
+ <div class="scores"><div class="score">أنت<b id="ys">0</b></div><div class="score">الكمبيوتر<b id="cs">0</b></div></div>
+ <div class="table"><div class="bar"><span>قطع الكمبيوتر: <b id="cc">7</b></span><span>السحب: <b id="sc">14</b></span></div><div class="chain" id="chain">ابدأ جولة جديدة</div><div class="bar"><span id="le">اليسار: —</span><span id="re">اليمين: —</span></div></div>
+ <div class="status" id="status">أهلاً بيك! ابدأ جولة جديدة.</div><div class="bar"><b>قطعك</b><span id="hc">7 قطع</span></div><div class="hand" id="hand"></div>
+ <div class="actions"><button class="gold" id="new">جولة جديدة</button><button class="soft" id="draw">اسحب</button><button class="soft" id="pass">تمرير</button></div>
+ <p class="note">اختر قطعة تطابق أحد طرفي السلسلة. إذا لم تجد تطابقاً اسحب قطعة أو مرّر بعد نفاد السحب.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let h=[],c=[],s=[],q=[],ys=0,cs=0,turn='you',passes=0,done=false;
+const sum=a=>a.reduce((n,t)=>n+t.a+t.b,0),L=()=>q[0].a,R=()=>q[q.length-1].b;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fits(t){return !q.length||[L(),R()].includes(t.a)||[L(),R()].includes(t.b)}
+function add(t,side){if(!q.length){q.push({...t});return}if(side==='L'){if(t.b===L())q.unshift({...t});else q.unshift({a:t.b,b:t.a})}else{if(t.a===R())q.push({...t});else q.push({a:t.b,b:t.a})}}
+function tile(t){return '<div class="tile"><b>'+t.a+'</b><i></i><b>'+t.b+'</b></div>'}
+function render(){ $('ys').textContent=ys;$('cs').textContent=cs;$('cc').textContent=c.length;$('sc').textContent=s.length;$('hc').textContent=h.length+' قطع';$('hand').innerHTML=h.map((t,i)=>'<div class="tile" data-i="'+i+'"><b>'+t.a+'</b><i></i><b>'+t.b+'</b></div>').join('');[...$('hand').children].forEach(el=>el.onclick=()=>play(+el.dataset.i));$('chain').innerHTML=q.length?q.map(tile).join(''):'ابدأ جولة جديدة';$('le').textContent='اليسار: '+(q.length?L():'—');$('re').textContent='اليمين: '+(q.length?R():'—');$('cc').textContent=c.length;$('sc').textContent=s.length;$('draw').disabled=turn!=='you'||done||!s.length;$('pass').disabled=turn!=='you'||done}
+function start(){let a=[];for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)a.push({a:i,b:j});a=shuffle(a);h=a.splice(0,7);c=a.splice(0,7);s=a;q=[];turn='you';passes=0;done=false;$('status').textContent='دورك! اختر قطعة.';render()}
+function end(){if(!h.length){ys+=sum(c);finish('فزت بالجولة!')}else if(!c.length){cs+=sum(h);finish('الكمبيوتر فاز.')}else if(passes>=2&&!s.length){let x=sum(h),y=sum(c);if(x<y)ys+=y-x;else if(y<x)cs+=x-y;finish(x===y?'تعادل!':x<y?'فزت بالنقاط!':'الكمبيوتر فاز بالنقاط.')}else return false;return true}
+function finish(msg){done=true;$('status').textContent=msg+' النتيجة: '+ys+' - '+cs;render()}
+function play(i){if(turn!=='you'||done)return;let t=h[i];if(!fits(t)){$('status').textContent='هذه القطعة لا تطابق الطرفين.';return}let side=!q.length||t.a===R()||t.b===R()?'R':'L';add(t,side);h.splice(i,1);passes=0;if(end())return;turn='cpu';$('status').textContent='الكمبيوتر يفكر...';render();setTimeout(cpuMove,500)}
+function cpuMove(){if(done)return;let opts=c.map((t,i)=>({t,i,v:t.a+t.b})).filter(x=>fits(x.t)).sort((a,b)=>b.v-a.v);if(opts.length){let x=opts[0];add(x.t,!q.length||x.t.a===R()||x.t.b===R()?'R':'L');c.splice(x.i,1);passes=0}else if(s.length)c.push(s.pop());else passes++;if(end())return;turn='you';$('status').textContent='دورك.';render()}
+$('open').onclick=()=>{$('home').classList.add('hidden');$('game').classList.remove('hidden');start()};$('back').onclick=()=>{$('game').classList.add('hidden');$('home').classList.remove('hidden')};$('new').onclick=start;$('draw').onclick=()=>{if(turn==='you'&&!done&&s.length){h.push(s.pop());$('status').textContent='سحبت قطعة. دورك.';render()}};$('pass').onclick=()=>{if(turn!=='you'||done)return;if(h.some(fits)){$('status').textContent='لديك قطعة يمكنك لعبها.';return}if(s.length){$('status').textContent='اسحب أولاً ما دام السحب متاحاً.';return}passes++;turn='cpu';render();setTimeout(cpuMove,450)};start();render();
+</script>
+</body></html>
