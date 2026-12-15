@@ -138,7 +138,68 @@ main{max-width:760px;padding:10px 9px 28px}
  .hand .tile{width:44px!important;height:78px!important}
 }
 
-</style>
+
+/* Final approved Iraq Domino visual pass */
+:root{--gold:#f4c45f;--gold2:#ffe5a0;--navy:#061426;--felt:#071d35}
+html,body{background:#041020!important;color:#fff4dc!important}
+body{background:radial-gradient(ellipse at 50% 8%,#153b5d 0,transparent 43%),linear-gradient(160deg,#030b18,#071a30 58%,#020916)!important}
+body:before{background:#0b6a91!important;opacity:.12!important}
+body:after{background:#d99a31!important;opacity:.12!important}
+header.iraqHeader{height:145px!important;padding:14px 10px!important;background:linear-gradient(180deg,#061326f5,#0b2036f2)!important;border-bottom:2px solid var(--gold)!important}
+.iraqHeader .skyline{background:linear-gradient(180deg,#07152b 0%,#172c4c 65%,#091a2b 100%)!important;opacity:.92}
+.iraqHeader .skyline:before{opacity:.8}
+.iraqHeader .tower{color:#d7a447!important}
+.iraqHeader .palms{color:#071a28!important}
+.iraqHeader .logo{font-size:27px!important;color:var(--gold2)!important}
+.iraqHeader .logoMark{background:linear-gradient(145deg,#fff0b4,#bf812b)!important}
+.iraqHeader .gameName{margin-top:5px!important;padding:5px 24px!important;font-size:17px!important;background:linear-gradient(90deg,#101b2c,#233d56,#101b2c)!important;border-color:var(--gold)!important}
+main{max-width:760px!important;padding:9px 9px 24px!important}
+#game .topline{margin-bottom:8px!important}
+.roundTag{background:#0c2842!important;border-color:#d7a64d!important;color:#ffe19a!important}
+.scoreRow{gap:8px!important;margin-bottom:9px!important}
+.score{background:linear-gradient(145deg,#08182b,#142d45)!important;border:1.5px solid #d9a747!important;border-radius:17px!important;box-shadow:0 0 12px #d5a04444!important;padding:9px 12px!important}
+.score span{color:#ffe5ac!important}
+.score strong{color:#f9ce67!important}
+.table{background:radial-gradient(ellipse at center,#0b2946,#06182e 75%)!important;border:3px solid #dba743!important;border-radius:23px!important;box-shadow:0 0 0 2px #ffe19a55,0 10px 30px #000b,inset 0 0 28px #3e9ad322!important;padding:11px 8px!important}
+.table:before{border:1px solid #e8c16b88!important}
+.tableHead,.tableFoot{color:#ffe4aa!important}
+.tableHead span{background:#09182b!important;border:1px solid #d5a044!important;border-radius:20px!important;padding:5px 8px!important}
+.tableHead b,.endpoints{color:#ffe07c!important}
+.chainWrap{min-height:190px!important;padding:8px 0 10px!important;display:block!important}
+.chain{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(36px,43px))!important;grid-auto-rows:70px!important;justify-content:center!important;align-content:start!important;align-items:center!important;gap:8px 6px!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:10px 2px 12px!important;direction:ltr!important}
+.chain .tile{width:43px!important;height:70px!important;min-width:0!important}
+.tile{background:linear-gradient(145deg,#fffef8,#e6eaf0 65%,#c7d1df)!important;border:1px solid #fff!important;box-shadow:0 3px 0 #8998ad,0 6px 12px #0008!important;border-radius:9px!important}
+.tile:after{border:1px solid #8c9db766!important}
+.half{width:100%!important;height:50%!important;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(3,1fr)!important}
+.half:first-child:after{right:4px!important;left:4px!important;top:auto!important;bottom:-1px!important;width:auto!important;height:1px!important;background:#74849b!important}
+.pip{width:6px!important;height:6px!important;background:#1e3550!important}
+.pipTone-0 .pip{background:#1877e8!important}
+.pipTone-1 .pip{background:#17a45a!important}
+.pipTone-2 .pip{background:#8b45ce!important}
+.pipTone-3 .pip{background:#e98b18!important}
+.pipTone-4 .pip{background:#e33b35!important}
+.pipTone-5 .pip{background:#087ec4!important}
+.handTitle{color:#ffe2a2!important;font-weight:bold!important;margin:13px 2px 8px!important}
+.hand{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(43px,1fr))!important;justify-content:center!important;gap:8px!important;overflow:visible!important;border:2px solid #d6a348!important;border-radius:18px!important;background:linear-gradient(180deg,#0b1c30,#050d1a)!important;box-shadow:0 0 14px #d59a3e55!important;padding:10px 7px 12px!important;min-height:0!important}
+.hand .tile{width:100%!important;max-width:49px!important;height:78px!important;justify-self:center!important;cursor:pointer!important}
+.hand .tile.selected{outline:3px solid #ffe18a!important;transform:translateY(-4px)!important;box-shadow:0 0 16px #ffd36a99,0 3px 0 #8998ad!important}
+.actions{grid-template-columns:1fr 1fr 1fr!important;gap:7px!important;margin-top:10px!important}
+.actions button{min-height:48px!important;padding:9px 5px!important;border-radius:24px!important;border:1.5px solid #ffe09a!important;font-size:11px!important}
+.actions .secondary{background:linear-gradient(180deg,#a51e25,#650d17)!important;color:white!important}
+.actions .cyanBtn{background:linear-gradient(180deg,#1da5df,#07508c)!important;color:white!important}
+.actions .primary{background:linear-gradient(180deg,#35c76b,#08783b)!important;color:white!important}
+.status{color:#ffe18a!important;font-weight:bold!important}
+.result{background:#102c3b!important;border-color:#d8a44a!important}
+.help{color:#c9d6e4!important}
+@media(max-width:380px){
+ header.iraqHeader{height:132px!important}
+ .iraqHeader .logo{font-size:23px!important}
+ .chain{grid-template-columns:repeat(auto-fit,minmax(34px,40px))!important;grid-auto-rows:65px!important}
+ .chain .tile{width:40px!important;height:65px!important}
+ .hand{grid-template-columns:repeat(auto-fit,minmax(39px,1fr))!important}
+ .hand .tile{height:72px!important}
+}
+\n</style>
 </head>
 <body>
 <header class="iraqHeader"><div class="skyline"><span class="flag">الله أكبر</span><span class="tower">𖤍</span><span class="palms">♣　♣　♣</span></div><div class="logo"><span class="logoMark">♛</span><span>ألعاب العراق</span></div><div class="sub">IRAQ GAMES</div><div class="gameName">🁣　دومينو</div></header>
@@ -163,7 +224,7 @@ main{max-width:760px;padding:10px 9px 28px}
 const $=id=>document.getElementById(id);let h=[],c=[],s=[],q=[],ys=0,cs=0,turn='you',passes=0,done=false,roundNo=1,soundOn=true,selected=-1;
 const pipMap={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function makeHalf(n){let el=document.createElement('div');el.className='half';(pipMap[n]||[]).forEach(pos=>{let d=document.createElement('i');d.className='pip';d.style.gridArea=(Math.floor(pos/3)+1)+' / '+((pos%3)+1);el.appendChild(d)});return el}
-function makeTile(t,small=false){let el=document.createElement('div');el.className='tile'+(small?' small':'');el.append(makeHalf(t.a),makeHalf(t.b));return el}
+function makeTile(t,small=false){let el=document.createElement('div');el.className='tile pipTone-'+((t.a+t.b)%6)+(small?' small':'');el.append(makeHalf(t.a),makeHalf(t.b));return el}
 function beep(freq=520,dur=.07){if(!soundOn)return;try{let A=window.AudioContext||window.webkitAudioContext;if(!window.ctx)window.ctx=new A();let o=window.ctx.createOscillator(),g=window.ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.07,window.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,window.ctx.currentTime+dur);o.connect(g);g.connect(window.ctx.destination);o.start();o.stop(window.ctx.currentTime+dur)}catch(e){}}
 function buzz(){if(navigator.vibrate)navigator.vibrate(18)}
 const sum=a=>a.reduce((n,t)=>n+t.a+t.b,0),L=()=>q[0].a,R=()=>q[q.length-1].b;
