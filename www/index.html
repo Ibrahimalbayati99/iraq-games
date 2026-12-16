@@ -948,6 +948,15 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 .chain .chainPlaced .pip{width:3.6px!important;height:3.6px!important;min-width:3.6px!important;min-height:3.6px!important}
 .chain .chainPlaced.chainTurn{width:22px!important;height:36px!important;min-width:22px!important;min-height:36px!important;flex-direction:column!important}
 .chain .chainPlaced.chainTurn .half{width:100%!important;height:50%!important;flex:0 0 50%!important}
+
+/* Final board sizing override: larger readable tiles, with exact edge-to-edge joins */
+.chainWrap{height:auto!important;min-height:460px!important;display:block!important;overflow:visible!important}
+.chain{height:auto!important;min-height:460px!important;overflow:visible!important}
+.chain .chainPlaced{width:50px!important;height:32px!important;min-width:50px!important;min-height:32px!important;padding:1px!important;border-radius:7px!important;gap:0!important}
+.chain .chainPlaced .half{width:50%!important;height:100%!important;flex:0 0 50%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;place-items:center!important}
+.chain .chainPlaced .pip{width:5px!important;height:5px!important;min-width:5px!important;min-height:5px!important}
+.chain .chainPlaced.chainTurn{width:32px!important;height:50px!important;min-width:32px!important;min-height:50px!important;flex-direction:column!important}
+.chain .chainPlaced.chainTurn .half{width:100%!important;height:50%!important;flex:0 0 50%!important}
 </style>
 </head>
 <body>
@@ -988,7 +997,7 @@ function finishIfNeeded(){if(!h.length){showResult('🎉 بطل! فزت بالج
 function renderDominoChain(chainEl){
  const wrap=chainEl.parentElement;
  const W=Math.max(260,chainEl.clientWidth||wrap.clientWidth||320);
- const tileW=36,tileH=22,turnW=22,turnH=36,stepY=tileH/2+turnH/2;
+ const tileW=50,tileH=32,turnW=32,turnH=50,stepY=tileH/2+turnH/2;
  const minX=tileW/2+turnW+7,maxX=W-tileW/2-turnW-7;
  // Count the required rows first, then size the board to fit the complete snake.
  let remaining=q.length,simX=W/2,simDir=1,rows=0;
@@ -1003,7 +1012,7 @@ function renderDominoChain(chainEl){
    remaining--;simX=turnX;simDir=-simDir;
   }
  }
- const H=Math.max(460,120+Math.max(0,rows-1)*stepY);
+ const H=Math.max(460,160+Math.max(0,rows-1)*stepY);
  wrap.style.height=H+'px';
  wrap.style.minHeight=H+'px';
  wrap.style.overflow='visible';
