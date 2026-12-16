@@ -962,6 +962,14 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 .chainWrap{height:auto!important;min-height:620px!important;display:block!important;overflow:visible!important}
 .chain{height:auto!important;min-height:620px!important;overflow:visible!important}
 .hand{display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:12px!important;flex-wrap:wrap!important;width:100%!important;box-sizing:border-box!important}
+
+/* Compact chain tiles with larger, balanced pips; doubles stay upright */
+.chain .chainPlaced{width:44px!important;height:28px!important;min-width:44px!important;min-height:28px!important;padding:1px!important;gap:0!important}
+.chain .chainPlaced .half{width:50%!important;height:100%!important;flex:0 0 50%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;place-items:center!important}
+.chain .chainPlaced .pip{width:5.8px!important;height:5.8px!important;min-width:5.8px!important;min-height:5.8px!important}
+.chain .chainPlaced.chainTurn,.chain .chainPlaced.chainDouble{width:28px!important;height:44px!important;min-width:28px!important;min-height:44px!important;flex-direction:column!important}
+.chain .chainPlaced.chainTurn .half,.chain .chainPlaced.chainDouble .half{width:100%!important;height:50%!important;flex:0 0 50%!important}
+.chain .chainPlaced.chainTurn .half:first-child:after,.chain .chainPlaced.chainDouble .half:first-child:after{right:2px!important;left:2px!important;top:auto!important;bottom:-1px!important;width:auto!important;height:1px!important}
 </style>
 </head>
 <body>
@@ -1002,60 +1010,53 @@ function finishIfNeeded(){if(!h.length){showResult('🎉 بطل! فزت بالج
 function renderDominoChain(chainEl){
  const wrap=chainEl.parentElement;
  const W=Math.max(260,chainEl.clientWidth||wrap.clientWidth||320);
- const tileW=50,tileH=32,turnW=32,turnH=50,stepY=tileH/2+turnH/2;
- const minX=tileW/2+turnW+7,maxX=W-tileW/2-turnW-7;
- // Count the required rows first, then size the board to fit the complete snake.
- let remaining=q.length,simX=W/2,simDir=1,rows=0;
- while(remaining>0){
-  const limit=simDir>0?maxX:minX;
-  const count=Math.max(1,Math.floor(Math.abs(limit-simX)/tileW)+1);
-  const take=Math.min(remaining,count);
-  remaining-=take;rows++;
-  const lastX=simX+simDir*(take-1)*tileW;
-  if(remaining>0){
-   const turnX=lastX+simDir*(tileW/2+turnW/2);
-   remaining--;simX=turnX;simDir=-simDir;
+ const tileW=44,tileH=28,turnW=28,turnH=44,edge=8,stepY=(tileH+turnH)/2;
+ const widthOf=t=>(t.a===t.b?turnW:tileW);
+ const minX=turnW/2+edge,maxX=W-turnW/2-edge;
+ // Measure the snake first, accounting for vertical doubles as narrower pieces.
+ let index=0,dir=1,rowStart=W/2,rows=0,simY=0;
+ while(index<q.length){
+  let x=rowStart,prevW=0,lastX=x,lastW=0,count=0;
+  while(index<q.length){
+   const w=widthOf(q[index]);
+   const nextX=count===0?rowStart:x+dir*(prevW/2+w/2);
+   if(count>0&&(nextX< w/2+edge||nextX>W-w/2-edge))break;
+   x=nextX;lastX=x;lastW=w;prevW=w;count++;index++;
+  }
+  rows++;
+  if(index<q.length){
+   const turnX=lastX+dir*(lastW/2+turnW/2);
+   index++; // the vertical corner domino
+   rowStart=turnX;dir=-dir;simY+=stepY;
   }
  }
  const H=Math.max(620,220+Math.max(0,rows-1)*stepY);
- wrap.style.height=H+'px';
- wrap.style.minHeight=H+'px';
- wrap.style.overflow='visible';
- chainEl.innerHTML='';
- chainEl.style.position='relative';
- chainEl.style.width='100%';
- chainEl.style.height=H+'px';
- chainEl.style.minHeight=H+'px';
- chainEl.style.overflow='visible';
- let index=0,dir=1,y=(H-Math.max(0,rows-1)*stepY)/2,startX=W/2;
+ wrap.style.height=H+'px';wrap.style.minHeight=H+'px';wrap.style.overflow='visible';
+ chainEl.innerHTML='';chainEl.style.position='relative';chainEl.style.width='100%';
+ chainEl.style.height=H+'px';chainEl.style.minHeight=H+'px';chainEl.style.overflow='visible';
+ index=0;dir=1;rowStart=W/2;
+ let y=(H-Math.max(0,rows-1)*stepY)/2;
  const place=(t,x,cy,vertical,reverse)=>{
   const shown=reverse?{a:t.b,b:t.a}:t;
-  // A horizontal double rotates its pip pattern too, not just the tile body.
-  const el=makeTile(shown,true,!vertical&&t.a===t.b);
-  el.classList.remove('doubleTile');
+  const isDouble=t.a===t.b;
+  const el=makeTile(shown,true,isDouble);
   el.classList.add('chainPlaced');
   if(vertical)el.classList.add('chainTurn');
-  if(!vertical&&t.a===t.b)el.classList.add('chainDouble');
-  el.style.left=x+'px';
-  el.style.top=cy+'px';
-  chainEl.appendChild(el);
+  if(isDouble)el.classList.add('chainDouble');
+  el.style.left=x+'px';el.style.top=cy+'px';chainEl.appendChild(el);
  };
  while(index<q.length){
-  const limit=dir>0?maxX:minX;
-  const count=Math.max(1,Math.floor(Math.abs(limit-startX)/tileW)+1);
-  const rowCount=Math.min(q.length-index,count);
-  let lastX=startX;
-  for(let k=0;k<rowCount;k++){
-   const x=startX+dir*k*tileW;
-   place(q[index++],x,y,false,dir<0);
-   lastX=x;
+  let x=rowStart,prevW=0,lastX=x,lastW=0,count=0;
+  while(index<q.length){
+   const t=q[index],w=widthOf(t);
+   const nextX=count===0?rowStart:x+dir*(prevW/2+w/2);
+   if(count>0&&(nextX<w/2+edge||nextX>W-w/2-edge))break;
+   x=nextX;place(t,x,y,false,dir<0);lastX=x;lastW=w;prevW=w;count++;index++;
   }
   if(index>=q.length)break;
-  const turnX=lastX+dir*(tileW/2+turnW/2);
+  const turnX=lastX+dir*(lastW/2+turnW/2);
   place(q[index++],turnX,y,true,false);
-  y+=stepY;
-  startX=turnX;
-  dir=-dir;
+  y+=stepY;rowStart=turnX;dir=-dir;
  }
 }
 function drawSnakeConnectors(chainEl){
