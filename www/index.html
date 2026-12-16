@@ -957,6 +957,11 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 .chain .chainPlaced .pip{width:5px!important;height:5px!important;min-width:5px!important;min-height:5px!important}
 .chain .chainPlaced.chainTurn{width:32px!important;height:50px!important;min-width:32px!important;min-height:50px!important;flex-direction:column!important}
 .chain .chainPlaced.chainTurn .half{width:100%!important;height:50%!important;flex:0 0 50%!important}
+
+/* Keep the snake centered in the usable board and space the player's tiles evenly */
+.chainWrap{height:auto!important;min-height:620px!important;display:block!important;overflow:visible!important}
+.chain{height:auto!important;min-height:620px!important;overflow:visible!important}
+.hand{display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:12px!important;flex-wrap:wrap!important;width:100%!important;box-sizing:border-box!important}
 </style>
 </head>
 <body>
@@ -1012,7 +1017,7 @@ function renderDominoChain(chainEl){
    remaining--;simX=turnX;simDir=-simDir;
   }
  }
- const H=Math.max(460,160+Math.max(0,rows-1)*stepY);
+ const H=Math.max(620,220+Math.max(0,rows-1)*stepY);
  wrap.style.height=H+'px';
  wrap.style.minHeight=H+'px';
  wrap.style.overflow='visible';
