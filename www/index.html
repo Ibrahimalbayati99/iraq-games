@@ -938,6 +938,16 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 .chain .chainPlaced .pip{width:3.2px!important;height:3.2px!important;min-width:3.2px!important;min-height:3.2px!important}
 .chainConnector,.chainRow{display:none!important}
 
+
+/* Balanced domino sizing, clear pip spacing, and an expanding connected board */
+.tile{box-sizing:border-box!important}
+.chainWrap{height:auto!important;min-height:460px!important;overflow:visible!important;display:block!important}
+.chain{height:auto!important;min-height:460px!important;overflow:visible!important}
+.chain .chainPlaced{width:36px!important;height:22px!important;min-width:36px!important;min-height:22px!important;padding:1px!important;border-radius:5px!important}
+.chain .chainPlaced .half{width:50%!important;height:100%!important;flex:0 0 50%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;place-items:center!important}
+.chain .chainPlaced .pip{width:3.6px!important;height:3.6px!important;min-width:3.6px!important;min-height:3.6px!important}
+.chain .chainPlaced.chainTurn{width:22px!important;height:36px!important;min-width:22px!important;min-height:36px!important;flex-direction:column!important}
+.chain .chainPlaced.chainTurn .half{width:100%!important;height:50%!important;flex:0 0 50%!important}
 </style>
 </head>
 <body>
@@ -963,8 +973,8 @@ main{max-width:760px!important;padding:9px 9px 24px!important}
 <script>
 const $=id=>document.getElementById(id);let h=[],c=[],s=[],q=[],ys=0,cs=0,turn='you',passes=0,done=false,roundNo=1,soundOn=true,selected=-1,dragIndex=-1,dragGhost=null,dragStartX=0,dragStartY=0,dragMoved=false,suppressTileClick=false;
 const pipMap={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-function makeHalf(n){let el=document.createElement('div');el.className='half pipValue-'+n;(pipMap[n]||[]).forEach(pos=>{let d=document.createElement('i');d.className='pip pipValue-'+n;d.style.gridArea=(Math.floor(pos/3)+1)+' / '+((pos%3)+1);el.appendChild(d)});return el}
-function makeTile(t,small=false){let el=document.createElement('div');el.className='tile pipTone-'+((t.a+t.b)%6)+(small?' small':'');if(small&&t.a===t.b)el.classList.add('doubleTile');el.append(makeHalf(t.a),makeHalf(t.b));return el}
+function makeHalf(n,rotatePips=false){let el=document.createElement('div');el.className='half pipValue-'+n;(pipMap[n]||[]).forEach(pos=>{let row=Math.floor(pos/3),col=pos%3;if(rotatePips)[row,col]=[col,2-row];let d=document.createElement('i');d.className='pip pipValue-'+n;d.style.gridArea=(row+1)+' / '+(col+1);el.appendChild(d)});return el}
+function makeTile(t,small=false,rotatePips=false){let el=document.createElement('div');el.className='tile pipTone-'+((t.a+t.b)%6)+(small?' small':'');if(small&&t.a===t.b)el.classList.add('doubleTile');el.append(makeHalf(t.a,rotatePips),makeHalf(t.b,rotatePips));return el}
 function beep(freq=520,dur=.07){if(!soundOn)return;try{let A=window.AudioContext||window.webkitAudioContext;if(!window.ctx)window.ctx=new A();let o=window.ctx.createOscillator(),g=window.ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.07,window.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,window.ctx.currentTime+dur);o.connect(g);g.connect(window.ctx.destination);o.start();o.stop(window.ctx.currentTime+dur)}catch(e){}}
 function buzz(){if(navigator.vibrate)navigator.vibrate(18)}
 const sum=a=>a.reduce((n,t)=>n+t.a+t.b,0),L=()=>q[0].a,R=()=>q[q.length-1].b;
@@ -978,29 +988,45 @@ function finishIfNeeded(){if(!h.length){showResult('🎉 بطل! فزت بالج
 function renderDominoChain(chainEl){
  const wrap=chainEl.parentElement;
  const W=Math.max(260,chainEl.clientWidth||wrap.clientWidth||320);
- const H=Math.max(360,wrap.clientHeight||480);
- const tileW=36,tileH=22,turnW=22,turnH=36;
- const centerX=W/2;
- let index=0,dir=1;
- // The first domino is centered in the actual play field, not at its top edge.
- let y=H/2,startX=centerX;
+ const tileW=36,tileH=22,turnW=22,turnH=36,stepY=tileH/2+turnH/2;
+ const minX=tileW/2+turnW+7,maxX=W-tileW/2-turnW-7;
+ // Count the required rows first, then size the board to fit the complete snake.
+ let remaining=q.length,simX=W/2,simDir=1,rows=0;
+ while(remaining>0){
+  const limit=simDir>0?maxX:minX;
+  const count=Math.max(1,Math.floor(Math.abs(limit-simX)/tileW)+1);
+  const take=Math.min(remaining,count);
+  remaining-=take;rows++;
+  const lastX=simX+simDir*(take-1)*tileW;
+  if(remaining>0){
+   const turnX=lastX+simDir*(tileW/2+turnW/2);
+   remaining--;simX=turnX;simDir=-simDir;
+  }
+ }
+ const H=Math.max(460,120+Math.max(0,rows-1)*stepY);
+ wrap.style.height=H+'px';
+ wrap.style.minHeight=H+'px';
+ wrap.style.overflow='visible';
  chainEl.innerHTML='';
  chainEl.style.position='relative';
  chainEl.style.width='100%';
  chainEl.style.height=H+'px';
  chainEl.style.minHeight=H+'px';
+ chainEl.style.overflow='visible';
+ let index=0,dir=1,y=(H-Math.max(0,rows-1)*stepY)/2,startX=W/2;
  const place=(t,x,cy,vertical,reverse)=>{
   const shown=reverse?{a:t.b,b:t.a}:t;
-  const el=makeTile(shown,true);
+  // A horizontal double rotates its pip pattern too, not just the tile body.
+  const el=makeTile(shown,true,!vertical&&t.a===t.b);
   el.classList.remove('doubleTile');
   el.classList.add('chainPlaced');
   if(vertical)el.classList.add('chainTurn');
+  if(!vertical&&t.a===t.b)el.classList.add('chainDouble');
   el.style.left=x+'px';
   el.style.top=cy+'px';
   chainEl.appendChild(el);
  };
  while(index<q.length){
-  const minX=tileW/2+turnW+7,maxX=W-tileW/2-turnW-7;
   const limit=dir>0?maxX:minX;
   const count=Math.max(1,Math.floor(Math.abs(limit-startX)/tileW)+1);
   const rowCount=Math.min(q.length-index,count);
@@ -1011,11 +1037,9 @@ function renderDominoChain(chainEl){
    lastX=x;
   }
   if(index>=q.length)break;
-  // True edge-to-edge L turn: previous horizontal end meets the
-  // vertical tile's side; the next row meets its bottom edge.
   const turnX=lastX+dir*(tileW/2+turnW/2);
   place(q[index++],turnX,y,true,false);
-  y+=tileH/2+turnH/2;
+  y+=stepY;
   startX=turnX;
   dir=-dir;
  }
